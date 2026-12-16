@@ -1,23 +1,53 @@
+<div align="center">
+
+<img src="docs/banner.png" alt="ClearCut: open-source AI background remover and image resizer built with FastAPI, ONNX Runtime and RMBG-1.4" width="100%">
+
 # ClearCut: AI Background Remover and Image Resizer
 
-ClearCut is a self-hostable AI background remover and image resizer. It combines a FastAPI backend, ONNX Runtime CPU inference, and a responsive browser interface for transparent PNG export and custom image dimensions.
+**Self-hosted, open-source background removal. Upload an image, get a transparent PNG at full resolution, resize it, download it. Runs on CPU.**
+
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](requirements.txt)
+[![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?style=flat-square&logo=fastapi&logoColor=white)](backend/main.py)
+[![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-CPU-005CED?style=flat-square&logo=onnx&logoColor=white)](backend/remover.py)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
+[![License: MIT](https://img.shields.io/badge/code-MIT-F5C542?style=flat-square)](LICENSE)
+
+[Features](#features) · [Quick start](#quick-start-with-docker) · [Run without Docker](#run-without-docker) · [API](#api-endpoints) · [Model licensing](#model-licensing) · [Deployment](#deployment-notes)
+
+</div>
+
+---
+
+## Overview
+
+ClearCut is a self-hostable AI background remover and image resizer. It combines a FastAPI backend, ONNX Runtime
+CPU inference with the RMBG-1.4 segmentation model, and a responsive browser interface for transparent PNG export and
+custom image dimensions. No cloud API, no upload to third parties, no GPU required.
 
 ## Features
 
-- Remove image backgrounds and export transparent PNG files.
-- Preserve the source image dimensions during background removal.
-- Resize images using custom width and height values with Pillow's Lanczos resampling.
-- Switch between original and processed previews before downloading.
-- Run locally or deploy with Docker Compose.
-- Use CPU inference; no dedicated GPU is required.
+| | |
+|---|---|
+| **Background removal** | Remove image backgrounds and export transparent PNG files |
+| **Full resolution** | The output keeps the source image dimensions |
+| **Image resizer** | Set a custom width and height; resampling uses Pillow's Lanczos filter |
+| **Before and after** | Switch between the original and processed preview before downloading |
+| **Runs anywhere** | Run locally with Python or deploy with Docker Compose |
+| **CPU inference** | ONNX Runtime on the CPU; no dedicated GPU is required |
 
 ## Technology
 
-Python, FastAPI, ONNX Runtime, Pillow, NumPy, Uvicorn, HTML, CSS, and JavaScript.
+| Layer | Stack |
+|---|---|
+| Backend | Python, FastAPI, Uvicorn |
+| Inference | ONNX Runtime, RMBG-1.4 (quantized ONNX) |
+| Image processing | Pillow, NumPy |
+| Frontend | HTML, CSS, JavaScript |
+| Deployment | Docker, Docker Compose |
 
 ## Quick start with Docker
 
-Docker downloads the quantized RMBG-1.4 model during the image build. Review the model license before use.
+Docker downloads the quantized RMBG-1.4 model during the image build. Review the [model license](#model-licensing) before use.
 
 ```bash
 git clone https://github.com/usmanmahfooz/ClearCut.git
@@ -25,9 +55,7 @@ cd ClearCut
 docker compose up -d --build
 ```
 
-Open http://localhost:8000.
-
-Stop the application with:
+Open http://localhost:8000. Stop the application with:
 
 ```bash
 docker compose down
@@ -35,9 +63,10 @@ docker compose down
 
 ## Run without Docker
 
-Use Python 3.11 or newer and ensure you have permission to download and use the RMBG-1.4 model.
+Use Python 3.11 or newer and make sure you have permission to download and use the RMBG-1.4 model.
 
-### Windows PowerShell
+<details open>
+<summary><b>Windows PowerShell</b></summary>
 
 ```powershell
 python -m venv venv
@@ -48,7 +77,10 @@ python -c "import urllib.request; urllib.request.urlretrieve('https://huggingfac
 python run.py
 ```
 
-### Linux or macOS
+</details>
+
+<details open>
+<summary><b>Linux or macOS</b></summary>
 
 ```bash
 python3 -m venv venv
@@ -59,7 +91,16 @@ python -c "import urllib.request; urllib.request.urlretrieve('https://huggingfac
 python run.py
 ```
 
+</details>
+
 Open http://localhost:8000.
+
+### Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `HOST` | `0.0.0.0` | Address the server binds to |
+| `PORT` | `8000` | Port the server listens on |
 
 ## API endpoints
 
@@ -70,27 +111,58 @@ Open http://localhost:8000.
 | POST | `/remove-background` | Upload an image and return a transparent PNG |
 | POST | `/resize-image` | Resize a processed image |
 
+## Project structure
+
+```text
+ClearCut/
+├── backend/
+│   ├── main.py            # FastAPI app and routes
+│   └── remover.py         # RMBG-1.4 inference with ONNX Runtime
+├── frontend/
+│   ├── index.html         # Studio interface
+│   ├── style.css
+│   └── app.js
+├── models/                # Model weights are downloaded here (not committed)
+├── outputs/               # Processed images
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── run.py                 # Local launcher
+```
+
 ## Model licensing
 
-ClearCut's original application code is MIT licensed. **The RMBG-1.4 model is not covered by the MIT license.** It is developed by BRIA AI and is distributed under the separate `bria-rmbg-1.4` terms, which restrict use to non-commercial purposes unless a separate commercial agreement applies. Read the current terms before downloading, building, or deploying the model:
+ClearCut's original application code is MIT licensed. **The RMBG-1.4 model is not covered by the MIT license.** It is
+developed by BRIA AI and distributed under the separate `bria-rmbg-1.4` terms, which restrict use to non-commercial
+purposes unless a separate commercial agreement applies. Read the current terms before downloading, building or
+deploying the model:
 
 - Model card: https://huggingface.co/briaai/RMBG-1.4
 - Quantized ONNX mirror used by this project: https://huggingface.co/JCTN/RMBG-1.4/tree/main/onnx
 - BRIA model license information: https://bria.ai/bria-huggingface-model-license-agreement/
 
-The Dockerfile downloads the model at build time rather than committing the model binary to this repository. A Docker image that includes model weights remains subject to the model's separate license.
+The Dockerfile downloads the model at build time instead of committing the model binary to this repository. A Docker
+image that includes the model weights remains subject to the model's separate license.
 
 ## Sample images
 
-The original development archive's photographic demo samples are not included in this repository. The published interface focuses on the core upload, background-removal, preview, download, and resize workflow and does not depend on those optional sample assets.
+The photographic demo samples from the original development archive are not included in this repository. The
+interface covers the core upload, background-removal, preview, download and resize workflow and does not depend on
+sample assets.
 
 ## Deployment notes
 
 - Configure HTTPS and request-size limits with a reverse proxy such as Nginx when hosting publicly.
-- The app has no user authentication. Do not expose it to the public internet without evaluating abuse controls, upload limits, output retention, and rate limiting.
-- Start with one Uvicorn worker on a low-memory VPS because each worker loads its own model copy.
+- The app has no user authentication. Do not expose it to the public internet without evaluating abuse controls,
+  upload limits, output retention and rate limiting.
+- Start with one Uvicorn worker on a low-memory VPS, because each worker loads its own copy of the model.
 - Processed images are written to `outputs/`; configure cleanup and persistent storage to suit your deployment.
 
 ## License
 
-The ClearCut application code in this repository is licensed under the MIT License. Third-party model weights and any sample assets have separate licensing terms. See [LICENSE](LICENSE) and the model licensing notes above.
+The ClearCut application code is licensed under the [MIT License](LICENSE). Third-party model weights and any sample
+assets have separate licensing terms; see [Model licensing](#model-licensing).
+
+<div align="center">
+<sub>Built by <a href="https://github.com/usmanmahfooz">Usman Ghani</a>. If ClearCut is useful to you, star the repository.</sub>
+</div>
