@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="ClearCut: open-source AI background remover and image resizer built with FastAPI, ONNX Runtime and RMBG-1.4" width="100%">
+<img src="docs/banner-3d.gif" alt="Animated 3D ClearCut banner with an illustrative ceramic product cutout reveal and the genuine ClearCut logo" width="100%">
 
 # ClearCut: Self-Hosted AI Background Remover and Image Resizer
 
