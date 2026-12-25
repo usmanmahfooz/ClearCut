@@ -2,7 +2,7 @@
 
 <img src="docs/banner.png" alt="ClearCut: open-source AI background remover and image resizer built with FastAPI, ONNX Runtime and RMBG-1.4" width="100%">
 
-# ClearCut: AI Background Remover and Image Resizer
+# ClearCut: Self-Hosted AI Background Remover and Image Resizer
 
 **Self-hosted, open-source background removal. Upload an image, get a transparent PNG at full resolution, resize it, download it. Runs on CPU.**
 
@@ -12,11 +12,17 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-F5C542?style=flat-square)](LICENSE)
 
-[Features](#features) · [Quick start](#quick-start-with-docker) · [Run without Docker](#run-without-docker) · [API](#api-endpoints) · [Model licensing](#model-licensing) · [Deployment](#deployment-notes)
+[Before & after](#before--after-demo) · [Features](#features) · [Quick start](#quick-start-with-docker) · [Run without Docker](#run-without-docker) · [API](#api-endpoints) · [Model licensing](#model-licensing) · [Deployment](#deployment-notes)
 
 </div>
 
 ---
+
+## Before & after demo
+
+<img src="docs/clearcut-before-after.jpg" alt="ClearCut AI background removal example: a ceramic mug with an original background and a transparent PNG generated locally by ONNX Runtime on CPU" width="100%">
+
+This is an actual output from ClearCut's CPU inference endpoint, using a synthetic product photograph made for this demo. The original and transparent PNG are both 800 × 640; a resize to 400 × 320 was also verified. Model weights are not included, and the [separate model license](MODEL-LICENSING.md) still applies.
 
 ## Overview
 
