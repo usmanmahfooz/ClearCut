@@ -58,10 +58,15 @@ Docker downloads the quantized RMBG-1.4 model during the image build. Review the
 ```bash
 git clone https://github.com/usmanmahfooz/ClearCut.git
 cd ClearCut
+```
+
+For use on your own computer only, edit `docker-compose.yml` before starting: replace the `8000:8000` port mapping with `127.0.0.1:8000:8000`. Keep the container's `HOST: 0.0.0.0` unchanged. The original mapping publishes the port on network interfaces, not just localhost. Docker Engine releases before 28.0.0 have a [known loopback publishing limitation](https://docs.docker.com/engine/network/port-publishing/), so use a current release and a trusted network.
+
+```bash
 docker compose up -d --build
 ```
 
-Open http://localhost:8000. Stop the application with:
+Open http://127.0.0.1:8000. Stop the application with:
 
 ```bash
 docker compose down
@@ -80,6 +85,7 @@ python -m venv venv
 pip install -r requirements.txt
 New-Item -ItemType Directory -Force models | Out-Null
 python -c "import urllib.request; urllib.request.urlretrieve('https://huggingface.co/JCTN/RMBG-1.4/resolve/main/onnx/model_quantized.onnx?download=true', 'models/model_quantized.onnx')"
+$env:HOST = "127.0.0.1"
 python run.py
 ```
 
@@ -94,18 +100,18 @@ source venv/bin/activate
 pip install -r requirements.txt
 mkdir -p models
 python -c "import urllib.request; urllib.request.urlretrieve('https://huggingface.co/JCTN/RMBG-1.4/resolve/main/onnx/model_quantized.onnx?download=true', 'models/model_quantized.onnx')"
-python run.py
+HOST=127.0.0.1 python run.py
 ```
 
 </details>
 
-Open http://localhost:8000.
+Open http://127.0.0.1:8000. The example commands bind the local launcher to loopback. For intentional network hosting, see [deployment notes](#deployment-notes).
 
 ### Configuration
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `HOST` | `0.0.0.0` | Address the server binds to |
+| `HOST` | `0.0.0.0` | Address the server binds to; set `127.0.0.1` for local use |
 | `PORT` | `8000` | Port the server listens on |
 
 ## API endpoints
@@ -158,7 +164,8 @@ sample assets.
 
 ## Deployment notes
 
-- Configure HTTPS and request-size limits with a reverse proxy such as Nginx when hosting publicly.
+- For intentional network hosting, choose the bind address and firewall rules appropriate to your deployment. Opening localhost in a browser does not itself restrict access from other devices.
+- Configure authentication, HTTPS and request-size limits with a reverse proxy such as Nginx when hosting publicly.
 - The app has no user authentication. Do not expose it to the public internet without evaluating abuse controls,
   upload limits, output retention and rate limiting.
 - Start with one Uvicorn worker on a low-memory VPS, because each worker loads its own copy of the model.
