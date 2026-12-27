@@ -170,5 +170,5 @@ The ClearCut application code is licensed under the [MIT License](LICENSE). Thir
 assets have separate licensing terms; see [Model licensing](#model-licensing).
 
 <div align="center">
-<sub>Built by <a href="https://github.com/usmanmahfooz">Usman Ghani</a>. If ClearCut is useful to you, star the repository.</sub>
+<sub>Built by <a href="https://usmanmahfooz.github.io/#about">Usman Mahfooz (UsmanWithAi)</a>. If ClearCut is useful to you, star the repository.</sub>
 </div>
